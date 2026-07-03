@@ -3,8 +3,7 @@
  */
 
 import React from "react";
-import { ExpenseFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
+import { Category, ExpenseFormData } from "../types";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 
@@ -12,6 +11,8 @@ interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
   onSubmit: (data: ExpenseFormData) => Promise<void>;
   onCancel?: () => void;
+  categories: Category[];
+  onAddCategory: () => void;
   submitLabel?: string;
 }
 
@@ -19,6 +20,8 @@ export function ExpenseForm({
   initialData,
   onSubmit,
   onCancel,
+  categories,
+  onAddCategory,
   submitLabel = "Add Expense",
 }: ExpenseFormProps) {
   const { formData, errors, isSubmitting, handleChange, handleSubmit } =
@@ -39,9 +42,15 @@ export function ExpenseForm({
     marginTop: "0.5rem",
   };
 
-  const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
-    value: category,
-    label: category,
+  const categoryGroupStyle: React.CSSProperties = {
+    display: "flex",
+    gap: "0.5rem",
+    alignItems: "flex-end",
+  }
+
+  const categoryOptions = categories.map((category) => ({
+    value: category.name,
+    label: category.name,
   }));
 
   return (
@@ -69,15 +78,25 @@ export function ExpenseForm({
         required
       />
 
-      <SelectBox
-        label="Category"
-        options={categoryOptions}
-        value={formData.category}
-        onChange={(e) => handleChange("category", e.target.value)}
-        error={errors.category}
-        fullWidth
-        required
-      />
+      <div style={categoryGroupStyle}>
+        <SelectBox
+          label="Category"
+          options={categoryOptions}
+          value={formData.category}
+          onChange={(e) => handleChange("category", e.target.value)}
+          error={errors.category}
+          fullWidth
+          required
+        />
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={onAddCategory}
+          noWrap={true}
+        >
+          Add Category
+        </Button>
+      </div>
 
       <TextField
         label="Date"

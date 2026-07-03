@@ -9,12 +9,14 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "danger" | "success";
   size?: "small" | "medium" | "large";
   fullWidth?: boolean;
+  noWrap?: boolean;
 }
 
 export function Button({
   variant = "primary",
   size = "medium",
   fullWidth = false,
+  noWrap = false,
   children,
   disabled,
   ...props
@@ -72,6 +74,7 @@ export function Button({
     alignItems: "center",
     justifyContent: "center",
     gap: "0.5rem",
+    whiteSpace: noWrap ? "nowrap" : "normal",
   };
 
   return (
